@@ -1,6 +1,6 @@
 # Jak and Daxter verification
 
-Release `0.3.9` targets Windows x64, [Apple Silicon macOS](macos.md) and [experimental Linux x64](linux.md) with official OpenGOAL **v0.3.9**. The launcher protocol was checked with **v2.11.2**. Intel Macs are unsupported. Real Linux launcher import, model conversion and gameplay are not yet validated.
+The mod targets Windows x64, [Apple Silicon macOS](macos.md) and [Linux x64](linux.md) with official OpenGOAL **v0.3.9**. Launcher installs and updates were checked on Apple Silicon with [v2.12.0](https://github.com/JacopoBassan/the-cinematic-legacy/issues/1). Intel Macs are unsupported.
 
 ## Jak’s tongue and brows
 
@@ -29,6 +29,10 @@ Coverage includes wrong-game inputs, corrupt packages, source inventories, stage
 [`builder/source-files.json`](../builder/source-files.json) separates the complete `sourceFiles` developer ZIP from the smaller `runtimeFiles` installer source set. Package checks verify each manifest against its own file set. They also check pinned dependencies, runtime versions, Windows adapter provenance and Mac/Linux executable modes. Game models and textures are excluded from distributable source and installer archives.
 
 The latest model corrections were checked on Windows. Mac model and player checks below apply to their dated builds; the latest clothing, cloth-fit and Samos corrections have not had a new native Mac model conversion or player session.
+
+## Compiler paths
+
+Run `python tools/check_compiler_path.py` to check the native OpenGOAL compiler without game files. The check downloads the pinned tools, verifies the archive hash and checks that the compiler reads the fraction slash (U+2044) and an accented letter unchanged.
 
 ## Linux package and installer checks
 

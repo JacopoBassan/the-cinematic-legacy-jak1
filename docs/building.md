@@ -31,7 +31,7 @@ Use an original supported Jak and Daxter installation and official tooling v0.3.
 python builder/jak1/build_release.py --game-data "<OpenGOAL>/active/jak1/data" --tools "<OpenGOAL>/versions/official/v0.3.9" --donor-data "<OpenGOAL>/active/jak2/data" --work "<new-work-directory>" --output "<new-payload-directory>"
 ```
 
-The builder selects the native platform. `--platform windows-x64`, `--platform macos-arm64` or `--platform linux-x64` selects it explicitly. Linux conversion is experimental and has not been validated with real game data. Run `python builder/jak1/build_release.py --help` for the supported options. Review [current verification](verification.md) before release.
+The builder selects the native platform. `--platform windows-x64`, `--platform macos-arm64` or `--platform linux-x64` selects it explicitly. Run `python builder/jak1/build_release.py --help` for the supported options. Review [current verification](verification.md) before release.
 
 ## Installer packages
 

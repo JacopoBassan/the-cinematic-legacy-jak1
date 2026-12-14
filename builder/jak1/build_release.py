@@ -289,12 +289,12 @@ def compile_command(tools, project, form, config):
         raise ValueError('Unsupported Jak 1 compiler edition flags')
     native_gp = project/'goal_src/jak1/game.gp'
     native_body = native_gp.read_bytes()
-    iso = (project/'iso_data/jak1').as_posix()
+    iso = project/'iso_data/jak1'
     # MakeSystem and the compiler have separate GOOS environments. Match the
     # official extractor's setters in both, without editing the native GP body.
     flag = '#t' if full_game else '#f'
     prefix = (f'(define *jak1-full-game* {flag})\n'
-              f'(define *iso-data* {json.dumps(iso)})\n'
+              f'(define *iso-data* {platform_tools.goos_path(iso)})\n'
               '(define *use-iso-data-path* #t)\n').encode()
     regional_gp = project.parent/'regional-game.gp'
     regional_gp.write_bytes(prefix+native_body)
@@ -305,7 +305,7 @@ def compile_command(tools, project, form, config):
         makeSystemPrefix=prefix.decode()), indent=2)+'\n')
     command = (f'(begin (seval (set! *default-territory* {territory})) '
                f'(seval (set! *jak1-full-game* {flag})) '
-               f'(load-project {json.dumps(regional_gp.as_posix())}) {form})')
+               f'(load-project {platform_tools.goos_path(regional_gp)}) {form})')
     return [platform_tools.tool_path(tools, 'goalc', config), '--game', 'jak1', '--proj-path', project,
             '--disable-ansi', '--port', str(config.get('compilerPort', 8283)),
             '--debug-port', str(config.get('debugPort', 8230)),
