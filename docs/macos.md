@@ -1,6 +1,6 @@
 # Jak and Daxter on macOS
 
-Use the Apple Silicon TAR.GZ installer with official OpenGOAL tooling **v0.4.2**. The launcher flow was checked with **v2.11.2**. Intel Macs are unsupported.
+Use the Apple Silicon TAR.GZ installer with official OpenGOAL tooling **v0.4.3** or **v0.4.2**. The launcher flow was checked with **v2.11.2**. Intel Macs are unsupported.
 
 Install a supported local Jak and Daxter game first. Vanilla Jak II must also be installed in the same launcher for the cinematic donors. Follow the [source install steps](../README.md#install), or select the TAR.GZ in **Jak and Daxter > Features > Mods > Add from File**. Leave the archive packed. Setup includes Python and its dependencies.
 

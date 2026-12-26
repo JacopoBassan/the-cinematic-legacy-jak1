@@ -2,7 +2,7 @@ Jak and Daxter: The Cinematic Legacy for OpenGOAL
 By @jacopobassan
 https://jacopobassan.me
 
-1. Install vanilla Jak and Daxter with OpenGOAL tooling v0.4.2. Use a supported
+1. Install vanilla Jak and Daxter with OpenGOAL v0.4.3 or v0.4.2. Use a supported
    EU, USA Black Label, or USA Greatest Hits disc.
    Install vanilla Jak II in the same launcher for the cinematic donor models.
 2. Close the game. Open Features > Mods > Add from File in OpenGOAL Launcher
@@ -25,5 +25,5 @@ Successful builds remove temporary assets; failed builds retain diagnostics.
 
 Updates and compatibility: https://github.com/JacopoBassan/the-cinematic-legacy-jak1
 
-If you used older tooling, rebuild the vanilla game with v0.4.2 first.
+If you used tooling older than v0.4.2, rebuild the vanilla game first.
 Keep the same mod entry when updating to retain your mod saves.

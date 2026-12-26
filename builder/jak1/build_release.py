@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 RELEASE = HERE.parent
 sys.path.insert(0, str(RELEASE))
 import platform_tools
+import tool_profiles
 from texture_packs import Fr3, apply_texture_changes, has_replacements, replacement_folder, texture_changes
 PAYLOAD_PATHS = ['data/out/jak1/fr3/GAME.fr3',
                  'data/out/jak1/fr3/village1.fr3',
@@ -29,7 +30,8 @@ TARGET_ARCHIVES = ['CGO/KERNEL.CGO', 'CGO/GAME.CGO',
 DONOR_ARCHIVES = ['CGO/KERNEL.CGO', 'CGO/GAME.CGO', 'CGO/COMMON.CGO',
                   'DGO/INTROCST.DGO', 'DGO/HIPHOG.DGO', 'DGO/LINTCSTB.DGO']
 SOURCE_CLOSURE = ['jak1/build_release.py', 'jak1/compatibility.json',
-    'platform_tools.py', 'platforms/macos-arm64.json', 'platforms/linux-x64.json',
+    'platform_tools.py', 'tool_profiles.py', 'previous-tools.json', 'runtime_utils.py',
+    'platforms/macos-arm64.json', 'platforms/linux-x64.json',
     'game-configs/jak1.json', 'jak1/jak1_paths.py', 'jak1/rig_validation.py',
     'jak1/build_prototypes.py', 'jak1/keira_feet.py', 'jak1/refit_keira_cuffs.py',
     'jak1/native_io.py', 'jak1/verify_import.py', 'jak1/build_materials.py',
@@ -113,7 +115,7 @@ def retail_input_hashes(disc, executable, required, profile):
     # The pinned PC extractor XORs every file's XXH64 and hashes the little-endian result.
     if count != profile['fileCount'] or xxh64_intdigest(struct.pack('<Q', combined)) != profile['contentsHash']:
         raise ValueError('Greatest Hits extraction differs from the OpenGOAL content fingerprint. '
-                         'Re-extract the original Jak 1 disc with OpenGOAL v0.4.2.')
+                         'Re-extract the original Jak 1 disc with OpenGOAL v0.4.3 or v0.4.2.')
     if hashes.keys() != required:
         raise ValueError('Greatest Hits extraction is missing a required game archive.')
     return hashes
@@ -181,6 +183,7 @@ def preflight(data: Path, tools: Path, config: dict):
         if not path.is_file() or sha(path) != expected:
             raise ValueError(f'Unsupported OpenGOAL {config["openGoalVersion"]} tool: {name}')
     source = Path(config['sourceRoot'])
+    tool_profiles.check_sources(source, config)
     for relative, expected in config['sourceTrees'].items():
         if not (source/relative).is_dir() or tree_hash(source/relative) != expected:
             raise ValueError(f'Unsupported or modified source tree: {relative}')
@@ -195,7 +198,7 @@ def preflight(data: Path, tools: Path, config: dict):
             config['targetProfile'] = {**profile, 'inputs': retail_input_hashes(
                 disc, executable, required, profile)}
             if not (data/'out/jak1/iso/GAME.CGO').is_file():
-                raise ValueError('Build vanilla Greatest Hits Jak 1 with OpenGOAL v0.4.2 first.')
+                raise ValueError('Build vanilla Greatest Hits Jak 1 with OpenGOAL v0.4.3 or v0.4.2 first.')
         else:
             for relative, expected in profile['inputs'].items():
                 if not (disc/relative).is_file() or sha(disc/relative) != expected:
@@ -349,7 +352,7 @@ def verify_native_archive(data, compiled, profile):
         vanilla = data/relative
         if not vanilla.is_file() or sha(vanilla) != sha(compiled):
             raise ValueError('Rebuild the original Jak 1 with native '
-                             'OpenGOAL v0.4.2 before installing this mod.')
+                             'OpenGOAL v0.4.3 or v0.4.2 before installing this mod.')
 
 
 def build(data: Path, tools: Path, work: Path, output: Path, config: dict):
@@ -481,6 +484,7 @@ def main():
     parser.add_argument('--donor-data', type=Path)
     args = parser.parse_args()
     config = platform_tools.select(json.loads(args.config.read_text()), args.platform)
+    config = tool_profiles.choose(config, args.tools)
     for option in ('source_data', 'disc_data', 'donor_data'):
         value = getattr(args, option)
         if value is not None:
