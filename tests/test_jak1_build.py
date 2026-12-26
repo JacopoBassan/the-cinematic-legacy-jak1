@@ -19,6 +19,26 @@ from jak1 import build_release as builder
 from jak1 import eye_alignment
 
 
+class NativeArchiveTests(unittest.TestCase):
+    def test_native_reference_rejects_missing_or_different_archive(self):
+        relative = 'out/jak1/iso/GAME.CGO'
+        for profile in ({'contentsHash': 123},
+                        {'nativeBaseInputs': {relative: 'verify-native-rebuild'}}):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as root:
+                data = Path(root)
+                compiled = data / 'reference.cgo'
+                compiled.write_bytes(b'clean')
+                vanilla = data / relative
+                vanilla.parent.mkdir(parents=True)
+                with self.assertRaisesRegex(ValueError, 'Rebuild'):
+                    builder.verify_native_archive(data, compiled, profile)
+                vanilla.write_bytes(b'changed')
+                with self.assertRaisesRegex(ValueError, 'Rebuild'):
+                    builder.verify_native_archive(data, compiled, profile)
+                vanilla.write_bytes(b'clean')
+                builder.verify_native_archive(data, compiled, profile)
+
+
 def archive(records):
     result = bytearray(struct.pack('<I', len(records))+b'archive'+b'\0'*53)
     assert len(result) == 64

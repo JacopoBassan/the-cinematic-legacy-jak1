@@ -1,35 +1,38 @@
 {
   "platform": "linux-x64",
-  "openGoalVersion": "v0.3.9",
+  "openGoalVersion": "v0.4.2",
   "tools": {
-    "extractor": "9c3ed1520ada1f505a63227fbdced5fe57394301a58e4f375968010533054299",
-    "goalc": "2537523db5c5fac4c47dd97ea34f54c795d95bdfad0439a584844b2e1254ba42",
-    "gk": "dde06494a3c707f2d30adbe8394e1e76bc157b2096700b8bb6b010f2eaf24a13"
+    "extractor": "88232881f831aac96e1c9246e2bc52ae5e333a53e001ec3b6a11ea65ed249177",
+    "gk": "0fc5f3f62c3f955cbc3d07448f3160e28a11956f770d2177977ac71f2d33caea",
+    "goalc": "af1f1b385f54d947953747ed7fa48885e306aac4efbf994700fb0dfe9137c6b1",
+    "libavcodec.so.63": "caa086f65dd0acddc2d4d63e699897ab9fd93fd3552a3dedab3b1c12c046c099",
+    "libavformat.so.63": "b91c63242ccf4edf2684f49b0d50912195e01b446557b52fbc1c650dfd69a003",
+    "libavutil.so.61": "a9cb1e924cde698f5dbed0b3cbe1847ebea4985659376a4b3a68cfae6fbd9899"
   },
   "toolArchive": {
-    "url": "https://github.com/open-goal/jak-project/releases/download/v0.3.9/opengoal-linux-v0.3.9.tar.gz",
-    "sha256": "acacd03896e09902503fee2ac98e8cb72228cfd221d8ff96b3e88a98ada04ee1"
+    "url": "https://github.com/open-goal/jak-project/releases/download/v0.4.2/opengoal-linux-v0.4.2.tar.gz",
+    "sha256": "f4e5152795a7ef30c686a57dc4b48a115295c30e899bfee4c6d339455f55600e"
   },
   "pythonRuntime": {
     "version": "3.11.18",
     "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.11.18%2B20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
     "sha256": "17c4978a36c496dc53c08899ef8dad1ad2734f6325f08d6033a1e66419e0af26"
   },
-  "validationStatus": "Linux x64 original input extraction and native archive fingerprints verified for the supported EU and USA revisions; cinematic conversion and gameplay are not validated",
+  "validationStatus": "Official v0.4.2 archive and source hashes verified. Native conversion and gameplay have not been retested.",
   "gameProfiles": {
     "jak1": {
       "SCES-50361": {
         "elfHash": 12150718117852276522,
-        "validation": "Official v0.3.9 Linux x64 original input extraction and required native archive compile passed; cinematic conversion and in-game behavior are not validated",
+        "validation": "Native archives are checked against a local build with the pinned v0.4.2 tools.",
         "nativeBaseInputs": {
-          "out/jak1/iso/GAME.CGO": "62db7e39ac5ac836ed1051d3b14e4545632e5565a78971e17eb0813564376480"
+          "out/jak1/iso/GAME.CGO": "verify-native-rebuild"
         }
       },
       "SCUS-97124": {
         "elfHash": 7280758013604870207,
-        "validation": "Official v0.3.9 Linux x64 original input extraction and required native archive compile passed; cinematic conversion and in-game behavior are not validated",
+        "validation": "Native archives are checked against a local build with the pinned v0.4.2 tools.",
         "nativeBaseInputs": {
-          "out/jak1/iso/GAME.CGO": "3cda4bc7f551a51d2fa9c4d5949549237ea846ce4851437403dbe91548a52807"
+          "out/jak1/iso/GAME.CGO": "verify-native-rebuild"
         }
       }
     }

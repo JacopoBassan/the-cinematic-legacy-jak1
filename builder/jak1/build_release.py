@@ -80,7 +80,7 @@ def serial_for(disc):
 
 
 def retail_input_hashes(disc, executable, required, profile):
-    """Validate the local Rev 1 extraction with OpenGOAL v0.3.9's algorithm."""
+    """Validate the local Rev 1 extraction with OpenGOAL v0.4.2's algorithm."""
     from xxhash import xxh64, xxh64_intdigest
 
     required = set(required)
@@ -113,7 +113,7 @@ def retail_input_hashes(disc, executable, required, profile):
     # The pinned PC extractor XORs every file's XXH64 and hashes the little-endian result.
     if count != profile['fileCount'] or xxh64_intdigest(struct.pack('<Q', combined)) != profile['contentsHash']:
         raise ValueError('Greatest Hits extraction differs from the OpenGOAL content fingerprint. '
-                         'Re-extract the original Jak 1 disc with OpenGOAL v0.3.9.')
+                         'Re-extract the original Jak 1 disc with OpenGOAL v0.4.2.')
     if hashes.keys() != required:
         raise ValueError('Greatest Hits extraction is missing a required game archive.')
     return hashes
@@ -195,7 +195,7 @@ def preflight(data: Path, tools: Path, config: dict):
             config['targetProfile'] = {**profile, 'inputs': retail_input_hashes(
                 disc, executable, required, profile)}
             if not (data/'out/jak1/iso/GAME.CGO').is_file():
-                raise ValueError('Build vanilla Greatest Hits Jak 1 with OpenGOAL v0.3.9 first.')
+                raise ValueError('Build vanilla Greatest Hits Jak 1 with OpenGOAL v0.4.2 first.')
         else:
             for relative, expected in profile['inputs'].items():
                 if not (disc/relative).is_file() or sha(disc/relative) != expected:
@@ -341,6 +341,17 @@ def replace_bones(original, replacement, output):
                 nativeArchiveSHA256=sha(original), outputSHA256=sha(output))
 
 
+def verify_native_archive(data, compiled, profile):
+    """Compare the clean, territory-correct compile before any gameplay patches."""
+    relative = 'out/jak1/iso/GAME.CGO'
+    if ('contentsHash' in profile or
+            profile.get('nativeBaseInputs', {}).get(relative) == 'verify-native-rebuild'):
+        vanilla = data/relative
+        if not vanilla.is_file() or sha(vanilla) != sha(compiled):
+            raise ValueError('Rebuild the original Jak 1 with native '
+                             'OpenGOAL v0.4.2 before installing this mod.')
+
+
 def build(data: Path, tools: Path, work: Path, output: Path, config: dict):
     data, tools, work, output = [Path(p).resolve() for p in (data, tools, work, output)]
     config = preflight(data, tools, config)
@@ -394,13 +405,7 @@ def build(data: Path, tools: Path, work: Path, output: Path, config: dict):
     run(compile_command(tools, project, '(make "$OUT/iso/GAME.CGO")', config),
         work/'02-native-code.log', env)
     shutil.copy2(project/'out/jak1/iso/GAME.CGO', work/'GAME-original.CGO')
-    if 'contentsHash' in config['targetProfile']:
-        # This edition has no precomputed native GAME.CGO digest. Derive it
-        # from the validated disc with the same pinned compiler and flags.
-        vanilla = data/'out/jak1/iso/GAME.CGO'
-        if not vanilla.is_file() or sha(vanilla) != sha(work/'GAME-original.CGO'):
-            raise ValueError('Rebuild the original Jak 1 Greatest Hits with native '
-                             'OpenGOAL v0.3.9 before installing this mod.')
+    verify_native_archive(data, work/'GAME-original.CGO', config['targetProfile'])
     selective = work/'native-rigs'
     for relative in TARGET_ARCHIVES[:-1]+[config['targetExecutable'], 'buildinfo.json']:
         link_or_copy(disc/relative, selective/relative)

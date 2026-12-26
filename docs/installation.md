@@ -4,7 +4,7 @@ Install vanilla Jak and Daxter in OpenGOAL Launcher, then follow the [source ins
 
 For a manual install, use **Jak and Daxter > Features > Mods > Add from File**. Select this game’s Windows x64 ZIP, Apple Silicon TAR.GZ or Linux x64 TAR.GZ without unpacking it.
 
-Use official OpenGOAL tooling **v0.3.9**. Use Windows 10 or newer on x64, Apple Silicon macOS or Linux x64. Intel Macs are unsupported.
+Use official OpenGOAL tooling **v0.4.2**. Use Windows 10 or newer on x64, Apple Silicon macOS or Linux x64. Intel Macs are unsupported.
 
 | Region | Supported disc |
 | --- | --- |
@@ -16,6 +16,10 @@ Setup distinguishes the two US editions by executable. For Rev 1 it checks the e
 Install vanilla Jak II in the same launcher first. This mod reads the cinematic donors from that local installation. The donor disc revision and files must also pass the compatibility checks.
 
 The installer includes Python and its dependencies. No terminal, Blender or separate Python installation is needed. Setup calculates required disk space before copying. Allow room for the installed mod and temporary conversion files.
+
+## Updating from older tooling
+
+Select **v0.4.2** in Launcher, rebuild the vanilla game, then update the same mod entry. The graphics format changed. Switching the tooling selector alone leaves the old graphics in place. If you use texture packs, check your selections again after the update.
 
 ## Texture packs
 
@@ -29,7 +33,9 @@ If you used **Add from File**, keep the local archive filename unchanged when up
 
 ## Troubleshooting
 
-- **Tooling mismatch:** select v0.3.9, rebuild the vanilla game with it, then retry. Installing the tools alone does not update an older extraction.
+Windows setup now handles long license paths. If setup reports a missing file or checksum mismatch, reimport the complete archive. If it reports a read error, check file access and close applications using that file.
+
+- **Tooling mismatch:** select v0.4.2, rebuild the vanilla game with it, then retry. Installing the tools alone does not update an older extraction.
 - **Missing donors:** install a supported vanilla Jak II in the same launcher.
 - **Game running:** close all OpenGOAL games before setup or rebuild.
 - **Insufficient space:** free the amount shown by setup, then retry.

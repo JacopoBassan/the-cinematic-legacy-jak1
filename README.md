@@ -10,7 +10,9 @@ Play Jak and Daxter with the cinematic character models. Includes Jak, Daxter, S
 
 ## Install
 
-Requires official OpenGOAL **v0.3.9** and a supported EU or USA game installation. Jak 1 also needs vanilla Jak II installed in the same launcher.
+**Updating from earlier tooling?** Select v0.4.2 in Launcher and rebuild the vanilla game before updating the mod. Keep the same mod entry to retain your saves.
+
+Requires official OpenGOAL **v0.4.2** and a supported EU or USA game installation. Jak 1 also needs vanilla Jak II installed in the same launcher.
 
 1. Install vanilla Jak and Daxter in [OpenGOAL Launcher](https://opengoal.dev), then close the game.
 2. Open **Settings > Mods**, paste this source URL, and press **Add**:
