@@ -79,7 +79,9 @@ The [gallery](comparisons/jak1.md) shows the original and cinematic models side 
 
 Refreshed comparison images use a content hash in the filename and plain relative Markdown links for GitHub mobile compatibility.
 
-Use real captures for comparisons and launcher thumbnails. Keep the same framing and scale for both panels. The converted gallery images use progressive JPEG at quality 94 with full color resolution. Keep launcher thumbnails lossless. Do not use image generation, redraw details, retouch colors or upscale captures. Thumbnail source hashes and crop rectangles are recorded in [`mod-source-provenance.json`](../mod-source-provenance.json).
+Keep the same framing and scale for each pair of in-game screenshots. The gallery uses progressive JPEG at quality 94 with full color resolution. Do not generate images, redraw details, retouch colors or upscale captures.
+
+The README banner and launcher artwork use textured renders of the original and cinematic models. The installer stores a lossless PNG copy of the launcher cover. [Artwork provenance](../mod-source-provenance.json) records the source and output hashes.
 
 ## Limits
 

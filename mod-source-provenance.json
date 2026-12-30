@@ -15,7 +15,7 @@
     "LauncherExtractor.cs": "baed2a1f3f4e6b112619943fa5dcc933dc6061f27dffa54ce0ac04f2045b3cb0",
     "LauncherExtractor.sh": "982885617e5c23f57256cae9184a7c19c19f18f2c0c48cb16b7a99ea35e06f05",
     "README.md": "dde474b109ca646c5a3e5b91bd7256f01756b0abc602e03622a3462ae047f9df",
-    "artwork/jak1.png": "d659a52e3ba43d776c4a2b05c05642c459ccc60dd135fb7e5b1858bcfc6beb9f",
+    "artwork/jak1.png": "a8ffde49a8b273a462b7742abc2f336d3d825900c318010db2d7c5ced29b830a",
     "game-config.json": "d296314ffe339d5714eda1434cd014a0cc8a511ac8682ddec79ed43bf9155c96",
     "game-configs/jak1.json": "d296314ffe339d5714eda1434cd014a0cc8a511ac8682ddec79ed43bf9155c96",
     "game_config.py": "ea4169d4986352f9168cc7603f80bcf3bc0e278a59e2bd948aff737b33226304",
@@ -64,34 +64,34 @@
     "tool_profiles.py": "a18ef3f53e73f2e9e303217667bb3308e98e0d544a6cf69bc32da4c97036e999"
   },
   "artwork": {
-    "sha256": "d659a52e3ba43d776c4a2b05c05642c459ccc60dd135fb7e5b1858bcfc6beb9f",
+    "sha256": "a8ffde49a8b273a462b7742abc2f336d3d825900c318010db2d7c5ced29b830a",
     "dimensions": [
-      1024,
-      576
+      1280,
+      720
     ],
-    "sharedSourceCrop": [
-      700,
-      100,
-      1209,
-      676
-    ],
-    "captureHashes": {
-      "original": "9986a477023d66a1058a53711d542632e1333041a42097dbae3db62f5621caa4",
-      "cinematic": "1b364b28580353e7f981b86527b63d5a729d10d429749dad28690b53ada7e46f"
-    },
-    "panelsMatchSourcePixelsExactly": true,
-    "method": "Direct screenshot crops and placement; lossless PNG",
+    "method": "Lossless PNG copy of the launcher cover. Original textured models on the left and cinematic models on the right.",
     "imageGeneration": false,
-    "resizing": false,
     "colourChanges": false,
-    "captureBuild": {
-      "openGoalVersion": "v0.3.9",
-      "platform": "windows-x64",
-      "rigSourceSha256": "bdb068794ed9a8060779dc22fd01cd885120937f6574f1cb744ce71338cd7687",
-      "jakPrototypeSha256": "cfa9c3da73d60872caf3caec745ff8e0c4814201638b7e649e35d3b20c47d82f",
-      "cinematicGameFr3Sha256": "d397fdb1a8ca8c23104ac66d31b616312c50912ec56d736223351482cdaaa1aa"
+    "coverSha256": "81ab6c243e23b871e4a7a8aafba511c9bfa4da695bba83d0bd4ebf7094f7d325",
+    "renderSha256": {
+      "jak": {
+        "original": "6e821edc312265262fd68d0787ce67ce1462042d239a8437210a5f6241deca2b",
+        "cinematic": "ed6a1a96cc5d6eac4708e40a35b25d9968db90d9a7f4c22b005cbb892fbcafa7"
+      },
+      "daxter": {
+        "original": "11ef16890deb6d5b41de52a7ebbf010c361044f65ae5115b88e34b79aa1713bb",
+        "cinematic": "b8aa30c98975f9d998ce5d6b85074818e30c97419c6654b1294d99edb3c63278"
+      }
     },
-    "timeOfDay": "17:00"
+    "banner": {
+      "file": "banner.jpg",
+      "dimensions": [
+        1920,
+        544
+      ],
+      "sha256": "8a87b28091b34126bc2bdf7bbe490f9a281475889d8be53e914f44c2cbb20fae",
+      "bytes": 287399
+    }
   },
   "windowsMouthFix": {
     "commit": "e5fa25c5144433cd005c40608c7b4d2f0585164e",

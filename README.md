@@ -1,4 +1,4 @@
-# Jak and Daxter: The Cinematic Legacy
+![Jak and Daxter: The Cinematic Legacy. Original Jak and Daxter on the left, cinematic models on the right.](artwork/banner.jpg)
 
 Play Jak and Daxter with the cinematic character models. Includes Jak, Daxter, Samos and Keira.
 
